@@ -33,7 +33,6 @@
 1. Click **"Network Access"** in the left sidebar under Security
 2. Click **"Add IP Address"**
 3. For development, click **"Allow Access from Anywhere"** (0.0.0.0/0)
-   - This is okay for development but consider restricting in production
 4. Click **"Confirm"**
 
 ## Step 5: Get Your Connection String
@@ -51,34 +50,30 @@ mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true
 
 ## Step 6: Configure Your Application
 
-1. Replace `<username>` with your database username
-2. Replace `<password>` with the password you saved earlier
-3. Add the database name after the `.net/` (e.g., `notion_os`)
+Replace `<username>` with your database username, `<password>` with the password, and add database name:
 
-Final connection string example:
+Final format:
 ```
 mongodb+srv://notionos_user:YourPassword123@cluster0.xxxxx.mongodb.net/notion_os?retryWrites=true&w=majority
 ```
 
-## Step 7: Update Your .env File
+## Step 7: Create .env File
 
-Create a `.env` file in both directories:
-- `d:\Trcaker\notion_os\server\.env`
+Create a file named `.env` in `d:\Trcaker\notion_os\server\` with this content:
 
-Add this line with YOUR connection string:
 ```env
-MONGODB_URI=mongodb+srv://notionos_user:YourPassword123@cluster0.xxxxx.mongodb.net/notion_os?retryWrites=true&w=majority
-JWT_SECRET=your_super_secret_key_here_change_this
+MONGODB_URI=mongodb+srv://your_username:your_password@cluster0.xxxxx.mongodb.net/notion_os?retryWrites=true&w=majority
+JWT_SECRET=your_super_secret_jwt_key_change_this
 EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
 EMAIL_SECURE=false
 EMAIL_USER=your_email@gmail.com
 EMAIL_PASSWORD=your_gmail_app_password
+PORT=5000
 ```
 
 ## Step 8: Test the Connection
 
-Run your server:
 ```bash
 cd d:\Trcaker\notion_os\server
 npm start
@@ -86,37 +81,9 @@ npm start
 
 You should see: **"✅ MongoDB Connected"**
 
-## Troubleshooting
-
-**Error: "Authentication failed"**
-- Check your username and password in the connection string
-- Make sure you used the database user password, not your Atlas account password
-
-**Error: "Connection timeout"**
-- Check that your IP is whitelisted in Network Access
-- Try allowing access from anywhere (0.0.0.0/0)
-
-**Error: "Cannot connect to cluster"**
-- Wait a few more minutes - cluster might still be provisioning
-- Check your internet connection
-
 ## For Vercel Deployment
 
-When deploying to Vercel, add the `MONGODB_URI` as an environment variable:
-1. Go to your Vercel project settings
-2. Navigate to **"Settings" → "Environment Variables"**
-3. Add `MONGODB_URI` with your connection string
-4. Add all other required environment variables (JWT_SECRET, EMAIL_*, etc.)
-
-## Security Best Practices
-
-✅ **DO:**
-- Use strong passwords
-- Rotate credentials regularly
-- Use specific IP whitelisting in production
-- Keep `.env` files in `.gitignore`
-
-❌ **DON'T:**
-- Commit `.env` files to Git
-- Share your connection string publicly
-- Use "Allow Access from Anywhere" in production
+Add these environment variables in Vercel dashboard:
+- `MONGODB_URI` - Your Atlas connection string
+- `JWT_SECRET` - Your JWT secret key  
+- `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_SECURE`, `EMAIL_USER`, `EMAIL_PASSWORD`
